@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Clipboard Manager Pro",
+  "version": "1.0.0",
+  "description": "A premium browser sidebar to organize, search, and sync your clipboard snippets.",
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "clipboardRead",
+    "clipboardWrite",
+    "activeTab"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "Open Clipboard Manager Pro"
+  },
+  "icons": {
+    "16": "assets/icon16.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  }
+}
